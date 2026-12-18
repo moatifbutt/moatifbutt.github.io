@@ -43,13 +43,13 @@ Chapter 1 introduces the problem and Chapter 6 concludes. The four core chapters
   </span>
 </a>
 
-<div class="thesis-map__item" style="--chip-color: #9933FF">
+<a class="thesis-map__item" href="{{ '/projects/kansteer/' | relative_url }}" style="--chip-color: #9933FF">
   <span class="thesis-map__num">5</span>
   <span class="thesis-map__body">
     <span class="thesis-map__title">Steering continuous concepts</span>
-    <span class="thesis-map__text">Beyond color, we study how continuous visual attributes are represented inside diffusion transformers and how to steer along them. Under review.</span>
+    <span class="thesis-map__text">Beyond color, KANSteer studies how continuous visual attributes are represented inside diffusion transformers and steers along their learned trajectories. ICLR 2027.</span>
   </span>
-</div>
+</a>
 
 </div>
 

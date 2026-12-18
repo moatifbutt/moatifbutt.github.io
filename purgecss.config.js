@@ -25,7 +25,7 @@ module.exports = {
     "medium-zoom-image--opened",
     // Site-specific classes (_sass/custom/), many of them added by the demo
     // scripts at runtime.
-    /^(nc|lc|cp|gcb|pub|demo|site|mono|palette-chip|research-palette|thesis-map|cv-embed|project-header|hero-links|scrub|reveal|news|tagline|about-hero)/,
+    /^(nc|lc|ks|cp|gcb|pub|demo|site|mono|palette-chip|research-palette|thesis-map|cv-embed|project-header|hero-links|scrub|reveal|news|tagline|about-hero)/,
     /^is-/,
   ],
 };

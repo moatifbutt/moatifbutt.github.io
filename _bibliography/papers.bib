@@ -18,20 +18,22 @@
 %   3. Rebuild locally (bundle exec jekyll serve) and check the page.
 % ============================================================================
 
-% ---------------------------------------------------------------- 2026
+% ---------------------------------------------------------------- 2026-2027
 
-@article{butt2026kansteer,
-  abbr        = {Preprint},
+@inproceedings{butt2026kansteer,
+  abbr        = {ICLR},
   topic       = {interpretability},
   selected    = {true},
   bibtex_show = {true},
   title       = {Beyond the Linear Representation Hypothesis: Non-Linear Activation Steering in Text-to-Image Models},
   author      = {Butt, Muhammad Atif and Skier{\'s}, Pawe{\l} and {van de Weijer}, Joost and Deja, Kamil},
-  journal     = {arXiv preprint},
-  year        = {2026},
+  booktitle   = {International Conference on Learning Representations (ICLR)},
+  year        = {2027},
   arxiv       = {2610.06945},
+  code        = {https://github.com/moatifbutt/kansteer},
+  website     = {/projects/kansteer/},
   preview     = {kansteer.jpg},
-  abstract    = {Mechanistic interpretability often relies on the Linear Representation Hypothesis, which assumes that high-level concepts are encoded as linear directions in activation space. Yet natural visual concepts often pass through genuine intermediate states, and when text-to-image models are prompted for intermediate attributes, their activations rarely fall on the straight line connecting the endpoints. KANSteer models concept traversal as a curve through these intermediate states using Kolmogorov-Arnold Networks, which provide a one-dimensional coordinate whose learned functions define the trajectory, so the steering direction varies along the concept while remaining interpretable. Across several concepts and text-to-image diffusion transformers, activation trajectories deviate substantially from straight lines, and KANSteer provides a closer fit and smoother traversal of intermediate attributes than linear steering.}
+  abstract    = {Mechanistic interpretability often relies on the Linear Representation Hypothesis, which assumes that high-level concepts are encoded as linear directions in activation space. Yet a natural visual concept does not necessarily require a linear visual transition. Between sunny and stormy lies an intermediate weather state such as a sky with a few white clouds, not simply a weaker storm. When text-to-image models are prompted directly for intermediate attributes, their activations rarely fall along the straight direction connecting the endpoints. KANSteer models concept traversal as a curve passing through its intermediate states. The curve is parameterized with Kolmogorov-Arnold Networks, which assign every activation a scalar coordinate whose changes follow the ordered progression of the concept, while their learned univariate functions let the steering direction vary along it. Across 52 concepts on FLUX.1 and SANA, KANSteer traverses intermediate attributes more faithfully than existing linear and nonlinear steering methods, and extends to attributes withheld from fitting.}
 }
 
 @inproceedings{butt2026numcolor,

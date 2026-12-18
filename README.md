@@ -45,7 +45,7 @@ result to the `gh-pages` branch. In the repository settings, **Pages → Source*
 | Custom styles | `_sass/_custom.scss` and `_sass/custom/` (fonts in `_typography.scss`, navbar blur and animations in `_motion.scss`) |
 | Scroll reveal and thumbnail hover | `assets/js/custom/enhance.js`, loaded by `_includes/enhance.liquid` |
 | Fonts (Inter, Newsreader, JetBrains Mono) | `third_party_libraries.google_fonts` in `_config.yml` |
-| Image preparation | `tools/build_assets.py` |
+| Image preparation | `tools/build_assets.py`, `tools/build_kansteer.py` (KANSteer page) |
 | Drawn thumbnails (TraffSign, CARL-D, drivable road; no open figures) | `tools/thumbnails/*.svg`, rendered by `tools/render_thumbnails.py` |
 
 ## Common edits

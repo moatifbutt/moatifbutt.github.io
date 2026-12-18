@@ -4,6 +4,10 @@
 "Preprint":
   color: "#5d6d7e"
 
+"ICLR":
+  url: https://iclr.cc/
+  color: "#1f7a6d"
+
 "CVPR":
   url: https://cvpr.thecvf.com/
   color: "#1f5fa8"

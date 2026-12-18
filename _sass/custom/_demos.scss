@@ -454,3 +454,222 @@
     color: var(--global-bg-color);
   }
 }
+
+/* ---------------------------------------------------------------- KANSteer */
+
+.ks {
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 1rem;
+  }
+
+  &__stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-top: 0.4rem;
+      padding-top: 0.35rem;
+      border-top: 3px solid;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+
+  // The theme sets captions in a serif font; keep the site font here.
+  &__stage figcaption,
+  &__figure figcaption,
+  &__motion figcaption {
+    font-family: inherit;
+  }
+
+  // Same colors as in the talk: orange for the fixed direction, teal for KANSteer.
+  &__linear figcaption {
+    border-color: #e39a35;
+  }
+
+  &__kan figcaption {
+    border-color: #1f9e89;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 0.25rem;
+  }
+
+  &__slider {
+    flex: 1;
+    min-width: 0;
+    accent-color: #1f9e89;
+    cursor: pointer;
+  }
+
+  &__play {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--site-card-border);
+    background: transparent;
+    color: var(--global-text-color);
+    cursor: pointer;
+    flex: none;
+  }
+
+  &__ends {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 3rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+
+  &__concepts {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+
+    @media (max-width: 576px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--global-text-color);
+      font-size: 0.75rem;
+      line-height: 1.25;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.15s ease;
+
+      &:hover,
+      &[aria-pressed="true"] {
+        opacity: 1;
+      }
+
+      &[aria-pressed="true"] img {
+        outline: 2px solid var(--global-theme-color);
+        outline-offset: 1px;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 0.35rem;
+      }
+    }
+  }
+
+  // Paper figures have a white background, so they keep one in dark mode too.
+  &__figure {
+    margin: 1.25rem 0 2rem;
+
+    img {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--site-card-border);
+      border-radius: var(--site-radius);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  &__equation {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    margin: 1.25rem 0;
+  }
+
+  &__motion {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 2rem;
+
+    @media (max-width: 576px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--site-accent-soft);
+    }
+
+    figcaption {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    margin-top: 1.25rem;
+  }
+
+  &__table {
+    width: 100%;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    th,
+    td {
+      padding: 0.35rem 0.6rem;
+      text-align: right;
+    }
+
+    th:nth-child(-n + 2),
+    td:nth-child(-n + 2) {
+      text-align: left;
+    }
+
+    thead th {
+      border-bottom: 1px solid var(--global-text-color);
+      font-weight: 600;
+    }
+  }
+
+  &__split td {
+    border-top: 1px solid var(--global-text-color-light);
+  }
+
+  &__ours {
+    background: rgba(31, 158, 137, 0.12);
+  }
+
+  &__note {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}
