@@ -1,0 +1,9 @@
+# Exact text for the "Bib" button, by key in _bibliography/papers.bib.
+# Entries not listed here show the BibTeX generated from papers.bib.
+butt2026kansteer: |-
+  @article{butt2026beyond,
+    title={Beyond the Linear Representation Hypothesis: Non-Linear Activation Steering in Text-to-Image Models},
+    author={Butt, Muhammad Atif and Skier{\'s}, Pawe{\l} and Van De Weijer, Joost and Deja, Kamil},
+    journal={arXiv preprint arXiv:2610.06945},
+    year={2026}
+  }
