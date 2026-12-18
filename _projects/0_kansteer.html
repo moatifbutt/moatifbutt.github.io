@@ -1,0 +1,164 @@
+---
+layout: none
+permalink: /projects/kansteer/
+title: KANSteer
+description: Non-linear activation steering in text-to-image models. ICLR 2027.
+img: assets/img/publication_preview/kansteer.jpg
+importance: 0
+palette_color: "#1f9e89"
+venue: ICLR 2027
+---
+{%- assign d = "/assets/demos/kansteer/" | relative_url -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANSteer: Non-Linear Activation Steering in Text-to-Image Models</title>
+<meta name="description" content="Visual concepts are curves in activation space. KANSteer steers text-to-image models along the curve. ICLR 2027.">
+<meta property="og:title" content="KANSteer: Non-Linear Activation Steering in Text-to-Image Models">
+<meta property="og:description" content="Visual concepts are curves in activation space. KANSteer steers along the curve. ICLR 2027.">
+<meta property="og:image" content="{{ '/assets/demos/kansteer/card.jpg' | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 8C6 30 26 30 28 8' fill='none' stroke='%2300846a' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="preload" href="{{ '/assets/fonts/figtree/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/kansteer.css' | relative_url | bust_file_cache }}">
+</head>
+<body>
+
+<header class="hero">
+  <svg class="mark" viewBox="0 0 200 64" aria-hidden="true"><path class="mark-line" d="M14 14H186"/><path class="mark-curve" d="M14 14C30 74 150 74 186 14"/><circle cx="14" cy="14" r="7"/><circle cx="186" cy="14" r="7"/></svg>
+  <h1>KANSteer</h1>
+  <p class="subtitle">Beyond the Linear Representation Hypothesis: <br>Non-Linear Activation Steering in Text-to-Image Models</p>
+  <p class="authors">
+    <span><a href="{{ '/' | relative_url }}">Muhammad Atif Butt</a><sup>1,2</sup></span>
+    <span>Paweł Skierś<sup>3,4</sup></span>
+    <span>Joost van de Weijer<sup>1,2</sup></span>
+    <span>Kamil Deja<sup>3,4</sup></span>
+  </p>
+  <p class="affiliations">
+    <span><sup>1</sup>Computer Vision Center</span>
+    <span><sup>2</sup>Universitat Autònoma de Barcelona</span>
+    <span><sup>3</sup>Warsaw University of Technology</span>
+    <span><sup>4</sup>IDEAS Research Institute</span>
+  </p>
+  <p class="venue">ICLR 2027</p>
+  <nav class="links">
+    <a href="https://arxiv.org/abs/2610.06945">Paper</a>
+    <a href="https://github.com/moatifbutt/kansteer">Code</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<section class="wall" id="wall" aria-label="Twelve concepts steered with one slider">
+  <div class="wall-grid">
+  {% assign tiles = "dog|Dog aging,padlock|Corrosion,house|Building decay,leaf|Leaf aging,flood|Flood level,pasta|Pasta portion,altitude|Altitude,banana|Ripeness,climate|Tropical to polar,motion_blur|Motion blur,dinosaur|Dinosaur to bird,fog|Fog density" | split: "," %}
+  {% for t in tiles %}{% assign x = t | split: "|" %}
+    <figure><div class="tile" role="img" aria-label="{{ x[1] }}" style="background-image:url({{ d }}wall/{{ x[0] }}.jpg)"></div><figcaption>{{ x[1] }}</figcaption></figure>
+  {% endfor %}
+  </div>
+  <div class="wall-control">
+    <input type="range" min="0" max="1" step="0.001" value="0" aria-label="Steering strength for all concepts">
+    <p><b>Drag to steer all twelve.</b> Each one moves along its own learned curve, through every state in between.</p>
+  </div>
+</section>
+
+<section class="wrap abstract">
+  <h2>Abstract</h2>
+  <p>Mechanistic interpretability often relies on the Linear Representation Hypothesis (LRH), which assumes that high-level concepts are encoded as linear directions in activation space. Yet a natural visual concept does not necessarily require a linear visual transition. Between sunny and stormy lies an intermediate weather state such as a sky with a few white clouds, not simply a weaker storm, and between a caterpillar and a butterfly, the progression is not a caterpillar with continuously growing wings. This raises the question of whether such intermediate states are also represented nonlinearly by the model. Indeed, when we prompt text-to-image models directly for intermediate attributes, their activations rarely fall along the straight direction connecting the endpoints. We therefore propose KANSteer, which models concept traversal as a curve passing through its intermediate states. We parameterize this curve with Kolmogorov-Arnold Networks (KANs), which assign every activation a scalar coordinate whose changes follow the ordered progression of the concept, while their learned univariate functions let the steering direction vary along it. Across 52 concepts on FLUX.1 and SANA, KANSteer traverses intermediate attributes more faithfully than existing linear and nonlinear steering methods, and extends to attributes withheld from fitting.</p>
+</section>
+
+<section class="band" id="idea">
+  <div class="wrap">
+    <h2>A concept is a curve, not a line</h2>
+    <p class="intro">Linear steering takes the straight path between two states and misses everything in between. KANSteer follows the path the concept actually takes.</p>
+    <div class="tabs" role="group" aria-label="Concept">
+      <button type="button" data-concept="age" aria-pressed="true">Aging</button>
+      <button type="button" data-concept="hair" aria-pressed="false">Hair curliness</button>
+    </div>
+    <div class="idea">
+      <div class="plot">
+        <img src="{{ d }}pca_age.png" alt="PCA of FLUX.1 activations for five ordered states of the concept">
+        <svg viewBox="0 0 720 720" aria-hidden="true"><path class="p-line"/><path class="p-curve"/><circle class="d-line" r="15"/><circle class="d-curve" r="15"/></svg>
+      </div>
+      <div class="views">
+        <figure><img data-method="linear" src="{{ d }}age_linear_0.jpg" alt="Linear steering"><figcaption><i class="key linear"></i>Linear steering</figcaption></figure>
+        <figure><img data-method="kan" src="{{ d }}age_kan_0.jpg" alt="KANSteer"><figcaption><i class="key kan"></i>KANSteer</figcaption></figure>
+        <div class="scrub"><input type="range" min="0" max="4" step="1" value="0" aria-label="Steering strength"><p><span data-end="from">preteen</span><span>steering strength</span><span data-end="to">elderly</span></p></div>
+      </div>
+    </div>
+    <p class="note">Activations of FLUX.1 at block 18 (PCA), one point per seed, colored by state. The two paths are drawn to show the idea.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Linear steering holds, then jumps</h2>
+  <p class="intro">Same seed, same model. The strength increases from left to right.</p>
+  <div class="tabs" role="group" aria-label="Concept" id="strip-tabs">
+    <button type="button" data-strip="expression" aria-pressed="true">Expression</button>
+    <button type="button" data-strip="cake" aria-pressed="false">Cake decoration</button>
+    <button type="button" data-strip="beard" aria-pressed="false">Beard length</button>
+    <button type="button" data-strip="hair" aria-pressed="false">Hair curliness</button>
+  </div>
+  <div class="strips" id="strips" style="--n:8">
+    <h3><i class="key linear"></i>Linear steering</h3>
+    <div class="strip">{% for k in (0..7) %}<img data-src="linear_{{ k }}" src="{{ d }}expression_linear_{{ k }}.jpg" alt="Linear steering, step {{ k }}">{% endfor %}</div>
+    <h3><i class="key kan"></i>KANSteer</h3>
+    <div class="strip">{% for k in (0..7) %}<img data-src="kan_{{ k }}" src="{{ d }}expression_kan_{{ k }}.jpg" alt="KANSteer, step {{ k }}">{% endfor %}</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How it works</h2>
+  <img class="method" src="{{ d }}fig_method.jpg" alt="Overview of KANSteer: generating ordered states, fitting the trajectory, steering at inference" loading="lazy">
+  <div class="steps">
+    <div><h3>Read</h3><p>Generate five ordered states of a concept from the same seed, and record what one transformer block writes for each of them.</p></div>
+    <div><h3>Fit</h3><p>Train two small Kolmogorov-Arnold Networks. One gives each activation a position <em>z</em> on the concept, the other, <em>γ</em>, turns that position back into an activation.</p></div>
+    <div><h3>Steer</h3><p>Move the position by a strength <em>α</em> and add the change along the curve.</p><p class="eq"><em>x</em> + <em>γ</em>(<em>z</em> + <em>α</em>) − <em>γ</em>(<em>z</em>)</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Closer to the target, closer to real generations</h2>
+    <p class="intro">Each point is one method, averaged over 52 concepts. Up and to the right is better. KANSteer leads on both FLUX.1 and SANA.</p>
+    <div class="charts" id="charts"></div>
+    <details>
+      <summary>All metrics</summary>
+      <div class="table"><table id="table"></table></div>
+      <p class="note">Best in bold. 600 held-out seeds per attribute. CAA and Concept Sliders have the lowest LPIPS because they hold the source image over most of the range.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>It continues past what it has seen</h2>
+  <p class="intro">Both methods are fitted on the first three of five states only, then pushed further. Linear steering breaks the image. KANSteer keeps going.</p>
+  <div class="strips" style="--n:7">
+    <h3><i class="key linear"></i>Linear steering</h3>
+    <div class="strip">{% for k in (0..6) %}<img src="{{ d }}extra_cake_linear_{{ k }}.jpg" alt="Linear steering on cake decoration, step {{ k }}" loading="lazy">{% endfor %}</div>
+    <div class="strip">{% for k in (0..6) %}<img src="{{ d }}extra_hair_linear_{{ k }}.jpg" alt="Linear steering on hair curliness, step {{ k }}" loading="lazy">{% endfor %}</div>
+    <h3><i class="key kan"></i>KANSteer</h3>
+    <div class="strip">{% for k in (0..6) %}<img src="{{ d }}extra_cake_kan_{{ k }}.jpg" alt="KANSteer on cake decoration, step {{ k }}" loading="lazy">{% endfor %}</div>
+    <div class="strip">{% for k in (0..6) %}<img src="{{ d }}extra_hair_kan_{{ k }}.jpg" alt="KANSteer on hair curliness, step {{ k }}" loading="lazy">{% endfor %}</div>
+  </div>
+</section>
+
+<section class="wrap" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib"><button type="button" id="copy">Copy</button><pre>@inproceedings{butt2027kansteer,
+  title     = {Beyond the Linear Representation Hypothesis:
+               Non-Linear Activation Steering in Text-to-Image Models},
+  author    = {Butt, Muhammad Atif and Skier{\'s}, Pawe{\l} and
+               van de Weijer, Joost and Deja, Kamil},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre></div>
+</section>
+
+<footer><a href="{{ '/' | relative_url }}">Muhammad Atif Butt</a></footer>
+<script src="{{ '/assets/js/custom/kansteer.js' | relative_url | bust_file_cache }}" data-base="{{ d }}"></script>
+</body>
+</html>

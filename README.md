@@ -37,6 +37,7 @@ result to the `gh-pages` branch. In the repository settings, **Pages → Source*
 | Co-author homepage links | `_data/coauthors.yml` |
 | News items | `_news/*.md` (one file per item) |
 | Project pages with demos | `_projects/*.md` |
+| KANSteer project page (standalone design) | `_projects/0_kansteer.html`, `assets/css/kansteer.css`, `assets/js/custom/kansteer.js` |
 | Demo data | `_data/demos/*.yml` |
 | Demo images | `assets/demos/<project>/` |
 | Demo scripts | `assets/js/custom/` |
