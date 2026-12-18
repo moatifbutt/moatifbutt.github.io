@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[KANSteer](/projects/kansteer/), on non-linear activation steering in text-to-image models, is accepted for publication at **ICLR 2027**.
+[KANSteer](/projects/kansteer/) is accepted for publication at **ICLR 2027**.
