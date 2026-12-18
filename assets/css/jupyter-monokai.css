@@ -224,12 +224,6 @@ div#notebook {
   white-space: nowrap;
 }
 
-div.kse-dropdown > .dropdown-menu,
-.kse-dropdown > .dropdown-menu {
-  min-width: 0;
-  top: 94%;
-}
-
 .btn {
   font-family: sans-serif;
   color: #f8f8f0;
@@ -571,37 +565,11 @@ hr {
   z-index: 10;
 }
 
-#clusters > a {
-  color: #a6e22e;
-  text-decoration: underline;
-  cursor: auto;
-}
-
-#clusters > a:hover {
-  color: #ae81ff;
-  text-decoration: underline;
-  cursor: auto;
-}
-
 mark,
 .mark {
   background-color: #282828;
   color: #f8f8f0;
   padding: 0.15em;
-}
-
-.kse-input-group-pretty > kbd {
-  font-family: monospace, monospace;
-  color: #f8f8f0;
-  font-weight: normal;
-  background: transparent;
-}
-
-.kse-input-group-pretty > kbd {
-  font-family: monospace, monospace;
-  color: #f8f8f0;
-  font-weight: normal;
-  background: transparent;
 }
 
 #toc a,
